@@ -1,0 +1,29 @@
+{
+  "name": "daga-games",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Eight cozy brain games in one sparkly app.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "sync": "vite build && cap sync ios",
+    "ios": "vite build && cap sync ios && cap open ios"
+  },
+  "dependencies": {
+    "@capacitor/app": "^8.1.2",
+    "@capacitor/core": "^8.7.1",
+    "@capacitor/haptics": "^8.0.2",
+    "@capacitor/ios": "^8.7.1",
+    "@capacitor/preferences": "^8.0.1",
+    "@capacitor/splash-screen": "^8.0.2",
+    "@capacitor/status-bar": "^8.0.4",
+    "@fontsource-variable/bricolage-grotesque": "^5.3.2",
+    "@fontsource-variable/figtree": "^5.3.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.7.1",
+    "vite": "^8.4.4"
+  }
+}

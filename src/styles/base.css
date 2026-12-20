@@ -1,0 +1,228 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 16px;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+body {
+  position: fixed;
+  inset: 0;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+svg {
+  display: block;
+}
+
+#app {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* The night sky behind everything: plum, a slow glow in the screen's accent,
+   and a still scatter of stars. */
+.sky {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(120% 60% at 50% -10%, color-mix(in srgb, var(--sky-accent, #ff4fa0) 26%, transparent), transparent 62%),
+    radial-gradient(90% 50% at 100% 105%, rgba(155, 123, 255, 0.16), transparent 60%),
+    var(--bg);
+  transition: --sky-accent 600ms linear;
+}
+
+.sky::before,
+.sky::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-repeat: repeat;
+  opacity: 0.55;
+}
+
+.sky::before {
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 78% 9%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 44% 31%, #ffd9ec 50%, transparent 51%),
+    radial-gradient(1px 1px at 91% 44%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 6% 62%, #d9c8ff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 63% 71%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 29% 86%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 84% 92%, #ffd9ec 50%, transparent 51%);
+  background-size: 380px 620px;
+  opacity: 0.4;
+}
+
+.sky::after {
+  background-image:
+    radial-gradient(1px 1px at 22% 8%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 58% 22%, #d9c8ff 50%, transparent 51%),
+    radial-gradient(1px 1px at 88% 66%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 37% 54%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 70% 84%, #fff 50%, transparent 51%);
+  background-size: 290px 470px;
+  opacity: 0.22;
+}
+
+@property --sky-accent {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #ff4fa0;
+}
+
+#screens {
+  position: absolute;
+  inset: 0;
+}
+
+#overlays {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+}
+
+#overlays > * {
+  pointer-events: auto;
+}
+
+/* A screen fills the phone; its content sits in one centred column. */
+.screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: var(--sat) var(--sar) 0 var(--sal);
+  will-change: transform, opacity;
+}
+
+.screen > .col {
+  width: 100%;
+  max-width: var(--col);
+  margin: 0 auto;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.screen.is-entering {
+  animation: screen-in var(--base) var(--ease) both;
+}
+
+.screen.is-leaving {
+  animation: screen-out var(--fast) ease-in both;
+  pointer-events: none;
+}
+
+.screen.is-entering.from-back {
+  animation-name: screen-in-back;
+}
+
+@keyframes screen-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+}
+
+@keyframes screen-in-back {
+  from {
+    opacity: 0;
+    transform: scale(1.02);
+  }
+}
+
+@keyframes screen-out {
+  to {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+}
+
+.scroll {
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+
+.scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+}

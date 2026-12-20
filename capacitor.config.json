@@ -1,0 +1,19 @@
+{
+  "appId": "com.dagagames.app",
+  "appName": "Daga Games",
+  "webDir": "dist",
+  "backgroundColor": "#140A1F",
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#140A1F",
+    "scrollEnabled": false,
+    "allowsLinkPreview": false
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchAutoHide": false,
+      "backgroundColor": "#140A1F",
+      "showSpinner": false
+    }
+  }
+}

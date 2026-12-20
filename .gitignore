@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.DS_Store
+*.log
+
+# iOS build output (the Xcode project itself is committed)
+ios/App/App/public/
+ios/App/App/capacitor.config.json
+ios/App/App/config.xml
+ios/App/build/
+ios/App/Pods/
+ios/DerivedData/
+ios/App/CapApp-SPM/Package.resolved
+xcuserdata/
+*.xcuserstate
