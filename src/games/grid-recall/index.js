@@ -195,6 +195,7 @@ function mount(ctx) {
   }
 
   beginRound();
+  ctx.expose({ pattern: () => [...pattern], phase: () => phase, tap: onTile, run });
 
   return {
     inProgress: () => phase !== 'done' && run.round > 0,

@@ -11,7 +11,7 @@ import { scoped, settings, meta, resetAll } from '../kit/store.js';
 import { markSVG, unicornSVG } from '../brand/unicorn.js';
 import { games, gameById } from '../games/index.js';
 
-const VERSION = '1.0.0';
+const VERSION = '1.0';
 
 // Two wide tiles break the grid so it reads as a collection, not a spreadsheet.
 const WIDE = new Set([0, 5]);

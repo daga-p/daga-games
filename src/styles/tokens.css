@@ -53,18 +53,8 @@
   /* the accent of whatever screen is showing; games override it */
   --accent: var(--pink);
 
-  /* the unicorn's mane: every game accent in one ribbon */
-  --mane: linear-gradient(
-    100deg,
-    #ff4fa0 0%,
-    #ff8fb8 14%,
-    #ffa36b 28%,
-    #ffc062 42%,
-    #4fe0b0 57%,
-    #5cc8ff 71%,
-    #9b7bff 85%,
-    #d9a8f0 100%
-  );
+  /* the unicorn's mane: a pink to violet ribbon, used wherever points shine */
+  --mane: linear-gradient(100deg, #ff4fa0 0%, #ff7cc4 34%, #c783ff 68%, #9b7bff 100%);
 
   /* type */
   --font-display: 'Bricolage Grotesque Variable', 'Figtree Variable', ui-rounded, system-ui, sans-serif;

@@ -360,7 +360,7 @@ function mount(ctx) {
 
   build();
   ctx.life.on(window, 'resize', () => build());
-  ctx.expose({ getState: () => state, solve: () => solve(state, cap, 400), tap: tapTube, level });
+  ctx.expose({ getState: () => state, solve: () => solve(state, cap, 400), tap: tapTube, level, stuck: offerHelp, moves: () => run.moves });
 
   return {
     inProgress: () => !finished && run.moves > 0,
