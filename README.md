@@ -43,6 +43,17 @@ Open the address it prints. A phone-sized window shows it best.
 | `src/games/glyphs.js` | The eight game logos. |
 | `ios/` | The Xcode project (Capacitor 8). iPhone only, portrait only, iOS 16.4 and up. |
 
+## For the App Store
+
+| File | What it is for |
+| --- | --- |
+| `store/screenshots/` | Nine App Store screenshots, 1290 by 2796, ready to upload to the 6.9 inch iPhone slot. |
+| `PRIVACY.md` | The privacy policy. Its GitHub page is the Privacy Policy URL in App Store Connect. |
+| `SUPPORT.md` | The support page. Its GitHub page is the Support URL in App Store Connect. |
+| `ios/App/App/PrivacyInfo.xcprivacy` | Apple's privacy manifest. It declares that the app saves progress on the device and collects nothing. |
+
+The version is 1.0, build 1. Raise the build number in Xcode each time a new build is uploaded.
+
 ## How a game plugs in
 
 A game is one module that exports its name, tagline, accent colour, logo, three how-to-play steps and a

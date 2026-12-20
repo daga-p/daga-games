@@ -613,6 +613,7 @@ function mount(ctx) {
     setMode: (id) => (modes.set(id, true), (mode = id)),
     homes: () => level.solution.map((c, r) => at(r, c)),
     hint: useHint,
+    moves: () => run.moves,
   });
 
   return {

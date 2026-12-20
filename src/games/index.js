@@ -9,6 +9,6 @@ import puppydoku from './puppydoku/index.js';
 import battleships from './battleships/index.js';
 import mosaic from './mosaic/index.js';
 
-export const games = [popWords, gridRecall, pinkExpress, prettyFamiliar, pourfect, puppydoku, battleships, mosaic];
+export const games = [popWords, gridRecall, battleships, pinkExpress, prettyFamiliar, puppydoku, mosaic, pourfect];
 
 export const gameById = (id) => games.find((g) => g.id === id) || null;

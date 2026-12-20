@@ -4,7 +4,7 @@
 import { h, countUp, scope } from './dom.js';
 import { icons, sparkleRow } from './icons.js';
 import { show } from './nav.js';
-import { openSheet, toast, clearToast } from './sheet.js';
+import { openSheet, toast, clearToast, sheetOpen, dropAllSheets } from './sheet.js';
 import { sfx } from './sound.js';
 import { haptic } from './haptics.js';
 import { scoped, settings, meta } from './store.js';
@@ -160,6 +160,7 @@ export function startGame(game, opts = {}) {
   let life = scope();
   let paused = false;
   let finished = false;
+  let gone = false;
   let sheet = null;
   let pills = [];
   let trayItems = new Map();
@@ -319,6 +320,7 @@ export function startGame(game, opts = {}) {
   };
 
   function mount(nextOpts) {
+    if (gone) return;
     controller?.destroy?.();
     life.destroy();
     life = scope();
@@ -338,17 +340,19 @@ export function startGame(game, opts = {}) {
   }
 
   function teardown() {
+    gone = true;
     controller?.destroy?.();
     controller = null;
     life.destroy();
-    sheet?.close();
+    sheet = null;
+    dropAllSheets();
     clearToast();
     document.removeEventListener('visibilitychange', onVisibility);
     window.removeEventListener('app:background', onVisibility);
   }
 
   function pause() {
-    if (paused || finished || sheet) return;
+    if (gone || paused || finished || sheet || sheetOpen()) return;
     paused = true;
     controller?.pause?.();
     openPauseSheet();
@@ -361,11 +365,12 @@ export function startGame(game, opts = {}) {
   }
 
   function leave() {
+    if (gone) return;
     if (finished || !controller?.inProgress?.()) {
       ctx.exit();
       return;
     }
-    if (sheet) return;
+    if (sheet || sheetOpen()) return;
     const wasPaused = paused;
     if (!wasPaused) {
       paused = true;
@@ -445,7 +450,7 @@ export function startGame(game, opts = {}) {
       actions: [
         { label: 'Resume', kind: 'primary', icon: icons.play },
         {
-          label: 'Back to all games',
+          label: 'Exit game',
           kind: 'text',
           onTap: () => {
             after = 'exit';
