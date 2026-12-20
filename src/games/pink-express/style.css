@@ -1,0 +1,421 @@
+/* Pink Express after dark: the Pink Dreamland Line under the app's plum night sky.
+   Every part of the original diorama is here. Only the light has changed. */
+.px {
+  /* world */
+  --sky-top: #6a3a8a;
+  --sky-bot: #4b2360;
+  --grass-1: #63306e;
+  --grass-2: #472052;
+  --hill-far: #74397e;
+  --hill-near: #5a2a66;
+  --water: #3c6f96;
+  --water-lite: #6db3d0;
+  --leaf: #d06fa6;
+  --leaf-2: #a184e0;
+  --bush: #b0568f;
+  --cottage: #fbeaf5;
+  --cottage-roof: #ec86b6;
+  /* rails stay bright so they never get lost in the meadow */
+  --ballast: #7a437c;
+  --sleeper: #d0a3c8;
+  --rail: #fff6fa;
+  --rail-edge: #2a1238;
+  /* ink */
+  --plum: #fff0f8;
+  --plum-soft: #dcb9d8;
+  --card: #2c1642;
+  --card-2: #3b1e54;
+  --gold: #ffc062;
+  --gold-lite: #a8783a;
+  --accent: #ff6fae;
+  --accent-deep: #ffa6cd;
+  --cream: #fff3f9;
+  --facade-ink: #5a2440;
+  --dim-op: 0.55;
+  --shadow: rgba(8, 2, 16, 0.42);
+  --ui: var(--font-ui);
+  --display: var(--font-display);
+
+  position: relative;
+  width: 100%;
+  height: 100%;
+  container-type: size;
+  display: grid;
+  place-items: center;
+}
+
+/* a 100 by 170 frame, as large as the space allows */
+.px__wrap {
+  position: relative;
+  width: min(100cqw, 100cqh * 100 / 170);
+  aspect-ratio: 100 / 170;
+}
+
+.px__stage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: manipulation;
+  transition: opacity 300ms ease;
+  filter: drop-shadow(0 18px 34px rgba(8, 2, 16, 0.55));
+}
+
+.px__stage.swapping {
+  opacity: 0;
+}
+
+.px__stage text {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.px__stage [data-hit] {
+  outline: none;
+  cursor: pointer;
+}
+
+.px__stage [data-hit]:focus-visible {
+  stroke: var(--gold);
+  stroke-width: 1.6;
+  stroke-dasharray: 2.4 2;
+}
+
+.px__measure {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ── words over the map ───────────────────────────────────────────── */
+
+.px__banner {
+  position: absolute;
+  left: 50%;
+  top: 34%;
+  z-index: 4;
+  transform: translate(-50%, -50%) scale(0.86);
+  font-family: var(--font-display);
+  font-stretch: 84%;
+  font-weight: 800;
+  font-size: 40px;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  color: #fff;
+  text-align: center;
+  text-shadow:
+    0 2px 0 rgba(42, 18, 56, 0.9),
+    0 8px 24px rgba(8, 2, 16, 0.7);
+  opacity: 0;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.px__banner span {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--font-ui);
+  font-stretch: 100%;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0;
+  color: var(--gold);
+  text-shadow: 0 1px 0 rgba(42, 18, 56, 0.9);
+}
+
+.px__banner--mini {
+  top: 27%;
+  font-size: 28px;
+}
+
+.px__banner.is-on {
+  animation: px-banner 1.55s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
+}
+
+@keyframes px-banner {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.8);
+  }
+  16% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.04);
+  }
+  74% {
+    opacity: 1;
+    transform: translate(-50%, -52%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -62%) scale(1);
+  }
+}
+
+.px__streak {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  z-index: 3;
+  padding: 6px 14px;
+  border-radius: var(--r-pill);
+  background: var(--mane);
+  color: var(--on-accent);
+  font-weight: 800;
+  font-size: 13px;
+  white-space: nowrap;
+  box-shadow: 0 6px 18px -6px rgba(8, 2, 16, 0.8);
+  opacity: 0;
+  transform: translate(-50%, -6px);
+  transition:
+    opacity 250ms,
+    transform 250ms;
+  pointer-events: none;
+}
+
+.px__streak.is-on {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.px__coach {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  z-index: 6;
+  width: max-content;
+  max-width: min(330px, 92%);
+  padding: 12px 18px;
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--card) 94%, transparent);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 192, 98, 0.45),
+    0 10px 28px rgba(8, 2, 16, 0.6);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--ink);
+  opacity: 0;
+  transform: translate(-50%, 8px);
+  pointer-events: none;
+  transition:
+    opacity 300ms,
+    transform 300ms;
+}
+
+.px__coach.is-on {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.px__coach b {
+  color: var(--accent-deep);
+}
+
+.px__skip {
+  position: absolute;
+  right: 4px;
+  top: 4px;
+  z-index: 6;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: var(--r-pill);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--plum-soft);
+  background: rgba(20, 10, 31, 0.5);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 300ms;
+}
+
+.px__skip.is-on {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.px-lobby {
+  margin-top: 14px;
+  display: grid;
+  place-items: center;
+}
+
+/* ── the diorama's own motion ─────────────────────────────────────── */
+
+.px .spark {
+  pointer-events: none;
+}
+.px .spark g {
+  animation: px-spark var(--dur, 0.72s) cubic-bezier(0.2, 0.8, 0.4, 1) forwards;
+}
+@keyframes px-spark {
+  0% {
+    transform: translate(0, 0) scale(0.35);
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--dx), var(--dy)) scale(var(--s));
+    opacity: 0;
+  }
+}
+
+.px .ring {
+  animation: px-ring 0.62s ease-out forwards;
+}
+@keyframes px-ring {
+  0% {
+    transform: scale(0.3);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+.px .wheel {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.px .wob {
+  animation: px-wob 1.05s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+@keyframes px-wob {
+  0%,
+  100% {
+    transform: rotate(-1.3deg) translateY(-0.1px);
+  }
+  50% {
+    transform: rotate(1.3deg) translateY(0.1px);
+  }
+}
+
+.px .puff {
+  animation: px-puff 1.15s ease-out infinite;
+}
+@keyframes px-puff {
+  0% {
+    transform: translate(0, 0) scale(0.2);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate(-8px, -1px) scale(1.2);
+    opacity: 0;
+  }
+}
+
+.px .twinkle {
+  animation: px-twinkle 2.6s ease-in-out infinite;
+}
+@keyframes px-twinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.15);
+  }
+}
+
+.px .sway {
+  animation: px-sway 4.5s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+@keyframes px-sway {
+  0%,
+  100% {
+    transform: rotate(-2deg);
+  }
+  50% {
+    transform: rotate(2deg);
+  }
+}
+
+.px .drift {
+  animation: px-drift 26s linear infinite;
+}
+@keyframes px-drift {
+  0% {
+    transform: translate(-14px, 0);
+  }
+  100% {
+    transform: translate(14px, 0);
+  }
+}
+
+.px .wig {
+  animation: px-wig 0.5s ease-in-out;
+}
+@keyframes px-wig {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(-1.6px, 0);
+  }
+  75% {
+    transform: translate(1.6px, 0);
+  }
+}
+
+.px .plate {
+  transition: transform 0.16s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.px .blade {
+  transition: opacity 0.15s linear;
+}
+.px .dimmed {
+  opacity: var(--dim-op);
+}
+.px .edge-g {
+  transition: opacity 0.2s linear;
+}
+
+.px .tapflash {
+  animation: px-tap 0.34s ease-out forwards;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes px-tap {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .px .wheel,
+  .px .wob,
+  .px .puff,
+  .px .twinkle,
+  .px .sway,
+  .px .drift,
+  .px .ring {
+    animation: none !important;
+  }
+  .px .twinkle {
+    opacity: 0.5;
+  }
+  .px .puff {
+    display: none;
+  }
+  .px__banner.is-on {
+    animation-duration: 1.2s;
+  }
+}

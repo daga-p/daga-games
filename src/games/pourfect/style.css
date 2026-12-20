@@ -1,0 +1,196 @@
+.po {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.po__field {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: grid;
+  place-items: center;
+}
+
+.po__rack {
+  --w: 46px;
+  --u: 36px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-end;
+  gap: calc(var(--u) * 1.3) var(--gap, 10px);
+  width: 100%;
+  padding-top: calc(var(--u) * 0.8);
+}
+
+.po__break {
+  flex-basis: 100%;
+  height: 0;
+}
+
+.po__tube {
+  position: relative;
+  width: var(--w);
+  height: calc(var(--u) * var(--cap) + 16px);
+  flex: none;
+  transition: transform 200ms var(--spring);
+  will-change: transform;
+}
+
+/* a generous hit area around a slim tube */
+.po__tube::before {
+  content: '';
+  position: absolute;
+  inset: -14px -5px -10px;
+}
+
+.po__glass {
+  position: absolute;
+  inset: 0;
+  border-radius: 6px 6px calc(var(--w) / 2) calc(var(--w) / 2);
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.04) 30%, rgba(255, 255, 255, 0.03) 70%, rgba(255, 255, 255, 0.12));
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 255, 255, 0.34),
+    inset 0 -8px 14px rgba(0, 0, 0, 0.18);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+/* the lip */
+.po__tube::after {
+  content: '';
+  position: absolute;
+  left: -4px;
+  right: -4px;
+  top: -3px;
+  height: 7px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.5);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  pointer-events: none;
+}
+
+.po__unit {
+  height: var(--u);
+  flex: none;
+  background-image: linear-gradient(90deg, var(--dark) 0%, var(--base) 18%, var(--light) 38%, var(--base) 62%, var(--dark) 100%);
+}
+
+.po__unit.is-top {
+  box-shadow: inset 0 2px 0 var(--light);
+  border-radius: 3px 3px 0 0;
+}
+
+.po__unit.is-new {
+  animation: po-rise 200ms ease-out both;
+}
+
+@keyframes po-rise {
+  from {
+    height: 0;
+  }
+}
+
+.po__shine {
+  position: absolute;
+  left: 18%;
+  top: 10px;
+  bottom: 22%;
+  width: 4px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.4);
+  pointer-events: none;
+}
+
+.po__tube.is-picked {
+  transform: translateY(calc(var(--u) * -0.55));
+}
+
+.po__tube.is-picked .po__glass {
+  box-shadow:
+    inset 0 0 0 2px #fff,
+    0 0 22px -2px var(--accent);
+}
+
+.po__tube.is-done .po__glass {
+  box-shadow:
+    inset 0 0 0 2px var(--accent),
+    0 0 18px -6px var(--accent);
+}
+
+.po__tube.is-done::after {
+  background: var(--accent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.po__tube.is-nope {
+  animation: po-nope 300ms ease;
+}
+
+@keyframes po-nope {
+  25% {
+    transform: translateX(-5px);
+  }
+  50% {
+    transform: translateX(5px);
+  }
+  75% {
+    transform: translateX(-3px);
+  }
+}
+
+.po__tube.is-hint-from .po__glass,
+.po__tube.is-hint-to .po__glass {
+  animation: po-hint 760ms ease-in-out infinite;
+}
+
+.po__tube.is-hint-from {
+  transform: translateY(calc(var(--u) * -0.4));
+}
+
+@keyframes po-hint {
+  50% {
+    box-shadow:
+      inset 0 0 0 3px var(--gold),
+      0 0 24px 0 var(--gold);
+  }
+}
+
+.po__tube.is-pouring {
+  z-index: 5;
+  transition: none;
+}
+
+.po__tube.is-spare .po__glass {
+  box-shadow: inset 0 0 0 2px rgba(255, 192, 98, 0.75);
+}
+
+.po__stream {
+  position: fixed;
+  z-index: 4;
+  width: 6px;
+  border-radius: 3px;
+  pointer-events: none;
+  transform-origin: top;
+  animation: po-stream 230ms ease-out both;
+}
+
+@keyframes po-stream {
+  0% {
+    transform: scaleY(0);
+  }
+  35%,
+  80% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleY(1);
+    opacity: 0;
+  }
+}

@@ -1,0 +1,168 @@
+.mo {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.mo__bar {
+  width: min(70%, 260px);
+  height: 6px;
+  border-radius: 3px;
+  background: var(--glass-2);
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity var(--fast);
+  flex: none;
+}
+
+.mo__bar.is-on {
+  opacity: 1;
+}
+
+.mo__bar i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+  transform-origin: left;
+}
+
+.mo__field {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: grid;
+  place-items: center;
+}
+
+/* The artwork is printed on paper: the one light surface in the app. */
+.mo__board {
+  --paper: #f3eef2;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), var(--size));
+  grid-auto-rows: var(--size);
+  gap: 3px;
+  padding: 10px;
+  border-radius: 22px;
+  background: color-mix(in srgb, var(--paper) 78%, #4a2a66);
+  box-shadow:
+    0 24px 50px -20px rgba(0, 0, 0, 0.8),
+    0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+  touch-action: none;
+  animation: mo-in 360ms var(--ease) both;
+}
+
+.mo__board.is-target {
+  box-shadow:
+    0 0 0 3px var(--accent),
+    0 24px 50px -20px rgba(0, 0, 0, 0.8),
+    0 0 40px -6px var(--accent);
+}
+
+.mo__board.is-solved {
+  animation: mo-solved 700ms var(--spring);
+  box-shadow:
+    0 0 0 3px var(--good),
+    0 0 44px -6px var(--good);
+}
+
+@keyframes mo-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
+
+@keyframes mo-solved {
+  35% {
+    transform: scale(1.04);
+  }
+}
+
+.mo__slot {
+  position: relative;
+  border-radius: 7px;
+  background: var(--paper);
+}
+
+.mo__slot.is-over::after,
+.mo__slot.is-hint::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 10px;
+  box-shadow: 0 0 0 3px var(--accent);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.mo__slot.is-hint::after {
+  box-shadow: 0 0 0 3px #ff4fa0;
+  animation: mo-hint 800ms ease-in-out infinite;
+}
+
+@keyframes mo-hint {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+.mo__tile {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  background: var(--paper);
+  transition: transform 220ms var(--ease);
+  will-change: transform;
+}
+
+.mo__tile svg {
+  width: 100%;
+  height: 100%;
+}
+
+.mo__tile.is-lifted {
+  opacity: 0.25;
+}
+
+.mo__tile.is-dropped {
+  animation: mo-drop 260ms var(--spring);
+}
+
+@keyframes mo-drop {
+  from {
+    scale: 0.82;
+  }
+}
+
+.mo__slot.is-locked::before {
+  content: '';
+  position: absolute;
+  right: 5px;
+  bottom: 5px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(40, 20, 60, 0.35);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.mo__ghost {
+  position: fixed;
+  z-index: 80;
+  border-radius: 9px;
+  overflow: hidden;
+  pointer-events: none;
+  box-shadow: 0 18px 30px -8px rgba(0, 0, 0, 0.7);
+  scale: 1.1;
+}
+
+.mo__ghost svg {
+  width: 100%;
+  height: 100%;
+}

@@ -1,0 +1,652 @@
+.bs {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.bs__main {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: grid;
+  place-items: center;
+  container-type: size;
+}
+
+/* ── a sea ────────────────────────────────────────────────────────── */
+
+.bs__board {
+  --label: 16px;
+  display: grid;
+  grid-template: var(--label) 1fr / var(--label) 1fr;
+  width: min(100cqw, 100cqh);
+  aspect-ratio: 1;
+}
+
+.bs__cols,
+.bs__rows {
+  display: grid;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  color: color-mix(in srgb, var(--ink-2) 72%, transparent);
+  place-items: center;
+}
+
+.bs__cols {
+  grid-area: 1 / 2;
+  grid-template-columns: repeat(10, 1fr);
+}
+
+.bs__rows {
+  grid-area: 2 / 1;
+  grid-template-rows: repeat(10, 1fr);
+}
+
+.bs__sea {
+  grid-area: 2 / 2;
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  touch-action: none;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 40'%3E%3Cpath d='M4 13q6-5 12 0t12 0M46 31q6-5 12 0t12 0' fill='none' stroke='%23fff' stroke-opacity='.07' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E")
+      0 0 / 20% 10%,
+    linear-gradient(to right, rgba(170, 215, 255, 0.13) 1px, transparent 1px) 0 0 / 10% 10%,
+    linear-gradient(to bottom, rgba(170, 215, 255, 0.13) 1px, transparent 1px) 0 0 / 10% 10%,
+    radial-gradient(130% 100% at 22% 0%, #2f47a8 0%, #20297a 42%, #1a1b58 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(150, 205, 255, 0.3),
+    inset 0 0 40px rgba(10, 6, 40, 0.55),
+    0 20px 44px -22px rgba(92, 200, 255, 0.5);
+}
+
+.bs__board--foe .bs__sea {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 40'%3E%3Cpath d='M4 13q6-5 12 0t12 0M46 31q6-5 12 0t12 0' fill='none' stroke='%23fff' stroke-opacity='.07' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E")
+      0 0 / 20% 10%,
+    linear-gradient(to right, rgba(200, 180, 255, 0.13) 1px, transparent 1px) 0 0 / 10% 10%,
+    linear-gradient(to bottom, rgba(200, 180, 255, 0.13) 1px, transparent 1px) 0 0 / 10% 10%,
+    radial-gradient(130% 100% at 78% 0%, #4a3aa6 0%, #2d2278 42%, #1d1650 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(190, 170, 255, 0.32),
+    inset 0 0 40px rgba(10, 6, 40, 0.55),
+    0 20px 44px -22px rgba(155, 123, 255, 0.55);
+}
+
+.bs__ships,
+.bs__marks,
+.bs__halo {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.bs__halo i {
+  position: absolute;
+  background: rgba(255, 107, 107, 0.16);
+  animation: bs-fade 160ms var(--ease) both;
+}
+
+/* ── ships ────────────────────────────────────────────────────────── */
+
+.bs__ship {
+  position: absolute;
+  pointer-events: auto;
+  touch-action: none;
+  filter: drop-shadow(0 3px 3px rgba(6, 4, 30, 0.55));
+  transition:
+    top 150ms var(--ease),
+    left 150ms var(--ease),
+    filter 200ms var(--ease);
+}
+
+.bs__board--foe .bs__ship {
+  pointer-events: none;
+}
+
+.sh {
+  --hull: #f6f0fc;
+  --hull-2: #dccfee;
+  --keel: #2a1746;
+  --deck: #b6a1ff;
+  --deck-2: #8a70e6;
+  --pop: #ff4fa0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.sh--battleship {
+  --deck: #ff9fc3;
+  --deck-2: #e8669b;
+}
+.sh--cruiser {
+  --deck: #7fe3bf;
+  --deck-2: #3fb58a;
+}
+.sh--submarine {
+  --hull: #ffd66b;
+  --hull-2: #f2b53a;
+  --deck-2: #e09f1f;
+  --pop: #ff8fb8;
+}
+.sh--destroyer {
+  --deck: #ffb48c;
+  --deck-2: #ec8358;
+}
+
+.sh-hull {
+  fill: var(--hull);
+  stroke: var(--keel);
+  stroke-width: 1.7;
+  stroke-linejoin: round;
+}
+.sh-deck {
+  fill: var(--deck);
+}
+.sh-shine {
+  fill: none;
+  stroke: #fff;
+  stroke-opacity: 0.5;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+.sh-top {
+  fill: var(--hull);
+  stroke: var(--keel);
+  stroke-width: 1.5;
+}
+.sh-top--2 {
+  fill: var(--hull-2);
+}
+.sh-glass {
+  fill: #8fdcff;
+  stroke: var(--keel);
+  stroke-width: 1.1;
+}
+.sh-dot {
+  fill: var(--keel);
+}
+.sh-gun {
+  fill: none;
+  stroke: var(--keel);
+  stroke-width: 2.3;
+  stroke-linecap: round;
+}
+.sh-line {
+  fill: none;
+  stroke: #fff;
+  stroke-opacity: 0.85;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+.sh-line--soft {
+  stroke-opacity: 0.4;
+  stroke-width: 1.3;
+}
+.sh-pad {
+  fill: var(--deck-2);
+  stroke: #fff;
+  stroke-opacity: 0.75;
+  stroke-width: 1.2;
+}
+.sh-plane {
+  fill: #fff;
+  stroke: var(--keel);
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+}
+.sh-flag {
+  fill: var(--pop);
+  stroke: var(--keel);
+  stroke-width: 1.1;
+  stroke-linejoin: round;
+}
+.sh-fin {
+  fill: var(--hull-2);
+  stroke: var(--keel);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+.sh-spine {
+  fill: none;
+  stroke: var(--deck-2);
+  stroke-opacity: 0.55;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.sh-hatch {
+  fill: var(--hull-2);
+  stroke: var(--keel);
+  stroke-width: 1.2;
+}
+.sh--submarine .sh-top {
+  fill: var(--hull-2);
+}
+
+/* the rival's fleet: storm-grey hulls with ember trim */
+.is-foe .sh {
+  --hull: #c3b8dc;
+  --hull-2: #9c8dbd;
+  --deck: #7d6aa8;
+  --deck-2: #5f4d8a;
+  --pop: #ff6b6b;
+}
+.is-foe .sh-glass {
+  fill: #ff9d7a;
+}
+.is-foe .sh-shine {
+  stroke-opacity: 0.25;
+}
+
+.bs__ship.is-sunk {
+  filter: saturate(0.55) brightness(0.74) drop-shadow(0 2px 2px rgba(6, 4, 30, 0.5));
+}
+
+.bs__ship.is-revealed {
+  animation: bs-surface 520ms var(--ease) both;
+}
+
+.bs__ship.is-ghost {
+  opacity: 0.6;
+  animation: bs-surface 600ms var(--ease) both;
+}
+
+.bs__ship.is-held {
+  z-index: 3;
+  transition: filter 200ms var(--ease);
+  filter: drop-shadow(0 10px 10px rgba(6, 4, 30, 0.6)) brightness(1.06);
+  scale: 1.04;
+}
+
+.bs__ship.is-bad {
+  filter: drop-shadow(0 0 0 #ff6b6b) drop-shadow(0 0 8px #ff6b6b) saturate(0.6);
+}
+
+.bs__ship.is-dropping {
+  animation: bs-drop 420ms var(--spring) var(--d, 0ms) both;
+}
+
+.bs__ship.is-turning {
+  animation: bs-turn 240ms var(--spring) both;
+}
+
+.bs__ship.is-wobble {
+  animation: bs-wobble 380ms var(--ease);
+}
+
+@keyframes bs-drop {
+  from {
+    opacity: 0;
+    transform: scale(1.25) translateY(-14%);
+  }
+}
+@keyframes bs-turn {
+  from {
+    transform: scale(0.86);
+    opacity: 0.6;
+  }
+}
+@keyframes bs-wobble {
+  25% {
+    transform: translateX(-5px);
+  }
+  50% {
+    transform: translateX(5px);
+  }
+  75% {
+    transform: translateX(-3px);
+  }
+}
+@keyframes bs-surface {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+@keyframes bs-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ── marks ────────────────────────────────────────────────────────── */
+
+.bs__mark {
+  position: absolute;
+  display: grid;
+  place-items: center;
+}
+
+.bs__mark svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.mk-flame {
+  fill: #ff4f7b;
+  stroke: #7a1238;
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+}
+.mk-core {
+  fill: #ffd66b;
+}
+.mk-ring {
+  fill: rgba(255, 255, 255, 0.08);
+  stroke: rgba(255, 255, 255, 0.8);
+  stroke-width: 2.2;
+}
+.mk-drop {
+  fill: #fff;
+}
+.mk-dot {
+  fill: rgba(255, 255, 255, 0.3);
+}
+
+.bs__mark--hit svg {
+  filter: drop-shadow(0 0 5px rgba(255, 110, 90, 0.9));
+  animation: bs-flicker 1.5s ease-in-out infinite;
+}
+
+.bs__mark--hit.is-spent svg {
+  animation: none;
+  filter: none;
+  transform: scale(0.46);
+  transition: transform 420ms var(--ease);
+}
+
+.bs__mark--hit.is-new {
+  animation: bs-boom 420ms var(--spring) both;
+}
+.bs__mark--miss.is-new {
+  animation: bs-plop 420ms var(--ease) both;
+}
+.bs__mark--clear.is-new {
+  animation: bs-fade 300ms var(--ease) calc(200ms + var(--d, 0ms)) both;
+}
+
+@keyframes bs-boom {
+  0% {
+    transform: scale(0.2) rotate(-40deg);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.5) rotate(8deg);
+    opacity: 1;
+  }
+}
+@keyframes bs-plop {
+  0% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+@keyframes bs-flicker {
+  0%,
+  100% {
+    transform: scale(1) rotate(0);
+  }
+  50% {
+    transform: scale(0.88) rotate(9deg);
+  }
+}
+
+.bs__ping {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  box-shadow: 0 0 0 2px #fff;
+  animation: bs-ping 800ms var(--ease) both;
+}
+.bs__ping--hit {
+  box-shadow: 0 0 0 2px #ff6b6b;
+}
+@keyframes bs-ping {
+  from {
+    transform: scale(0.6);
+    opacity: 1;
+  }
+  to {
+    transform: scale(3.4);
+    opacity: 0;
+  }
+}
+
+/* ── aiming ───────────────────────────────────────────────────────── */
+
+.bs__aim {
+  position: absolute;
+  pointer-events: none;
+  z-index: 2;
+}
+.bs__aim svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 6px var(--accent));
+  animation: bs-lock 900ms ease-in-out infinite;
+}
+.bs__aim circle {
+  fill: var(--accent);
+  stroke: none;
+}
+@keyframes bs-lock {
+  50% {
+    transform: scale(1.14);
+  }
+}
+
+.bs__beam {
+  position: absolute;
+  pointer-events: none;
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+}
+.bs__beam--row {
+  left: 0;
+  right: 0;
+  height: 10%;
+}
+.bs__beam--col {
+  top: 0;
+  bottom: 0;
+  width: 10%;
+}
+
+/* ── below the board ──────────────────────────────────────────────── */
+
+.bs__dock {
+  width: 100%;
+  flex: none;
+}
+
+.bs__dock[hidden] {
+  display: none;
+}
+
+.bs__dock--place {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px;
+}
+
+.bs__dock--battle {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bs__row {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px;
+  align-items: stretch;
+}
+
+/* the small chart: your fleet at a glance, tap to bring it to the big board */
+.bs__mini {
+  position: relative;
+  width: 112px;
+  padding: 6px 6px 5px;
+  border-radius: var(--r-m);
+  background: var(--glass);
+  box-shadow: inset 0 0 0 1px var(--line);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  transition: box-shadow var(--base) var(--ease);
+}
+
+.bs__mini:active {
+  transform: scale(0.97);
+}
+
+.bs__mini-sea {
+  width: 100px;
+  height: 100px;
+  container-type: size;
+  pointer-events: none;
+}
+
+.bs__mini .bs__board {
+  --label: 0px;
+  grid-template: 0 1fr / 0 1fr;
+}
+.bs__mini .bs__cols,
+.bs__mini .bs__rows,
+.bs__mini .bs__aim,
+.bs__mini .bs__beam {
+  display: none;
+}
+.bs__mini .bs__sea {
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 1px rgba(150, 205, 255, 0.3);
+}
+.bs__mini .bs__ship {
+  filter: none;
+}
+.bs__mini .bs__mark--hit svg {
+  animation: none;
+  transform: scale(1.5);
+}
+.bs__mini .bs__mark--miss svg {
+  transform: scale(1.3);
+}
+
+.bs__mini-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+
+.bs__mini.is-watching {
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--ink) 55%, transparent);
+}
+.bs__mini.is-hit {
+  animation: bs-flash-hit 700ms var(--ease);
+}
+.bs__mini.is-miss {
+  animation: bs-flash-miss 700ms var(--ease);
+}
+@keyframes bs-flash-hit {
+  0%,
+  40% {
+    box-shadow:
+      inset 0 0 0 2px #ff6b6b,
+      0 0 22px -4px #ff6b6b;
+  }
+}
+@keyframes bs-flash-miss {
+  0%,
+  40% {
+    box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.8);
+  }
+}
+
+.bs__intel {
+  min-width: 0;
+  padding: 10px 12px;
+  border-radius: var(--r-m);
+  background: var(--glass);
+  box-shadow: inset 0 0 0 1px var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bs__intel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.bs__intel-title {
+  font-family: var(--font-display);
+  font-stretch: 88%;
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.bs__intel-count {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.bs__roster {
+  --u: 15px;
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  gap: 8px 10px;
+}
+
+.bs__roster-ship {
+  position: relative;
+  width: calc(var(--u) * var(--size));
+  height: var(--u);
+  transition:
+    opacity var(--base) var(--ease),
+    filter var(--base) var(--ease);
+}
+
+.bs__roster-ship.is-sunk {
+  opacity: 0.4;
+  filter: saturate(0.2);
+}
+
+.bs__roster-ship.is-sunk::after {
+  content: '';
+  position: absolute;
+  left: -3px;
+  right: -3px;
+  top: 50%;
+  height: 2px;
+  border-radius: 2px;
+  background: #ff6b6b;
+  transform: rotate(-6deg);
+}
+
+.bs__fire {
+  flex: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bs__mark--hit svg,
+  .bs__aim svg {
+    animation: none;
+  }
+}
