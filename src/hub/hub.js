@@ -57,7 +57,7 @@ function tile(game, index) {
   );
 }
 
-function gamesTab() {
+function gamesTab(go) {
   const m = meta.get();
   const last = m.last && gameById(m.last);
   const sparkles = meta.totalSparkles();
@@ -68,7 +68,11 @@ function gamesTab() {
       'header.hub__head',
       h('span.hub__mark', { html: markSVG({ size: 58, id: 'hubmark' }) }),
       h('div.hub__titles', h('h1.hub__title.t-display', 'Daga Games'), h('p.hub__hello', greeting())),
-      h('span.chip.chip--mane.hub__jar', { 'aria-label': `${sparkles} sparkles collected`, html: icons.sparkle + `<span>${fmtNum(sparkles)}</span>` }),
+      h('button.chip.chip--mane.hub__jar', {
+        'aria-label': `${sparkles} ${sparkles === 1 ? 'sparkle' : 'sparkles'} collected. Open the sparkle jar`,
+        onclick: () => go('stats'),
+        html: icons.sparkle + `<span>${fmtNum(sparkles)}</span>`,
+      }),
     ),
     last
       ? h(
@@ -219,9 +223,18 @@ export function openHub({ back = false, tab } = {}) {
   ];
 
   const render = () => {
-    body.replaceChildren(activeTab === 'stats' ? statsTab() : activeTab === 'settings' ? settingsTab(render) : gamesTab());
+    body.replaceChildren(activeTab === 'stats' ? statsTab() : activeTab === 'settings' ? settingsTab(render) : gamesTab(go));
     body.scrollTop = 0;
     bar.querySelectorAll('.tabbar__btn').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tab === activeTab)));
+  };
+
+  // One way to change tab, shared by the tab bar and the sparkle count in the header.
+  const go = (id) => {
+    if (activeTab === id) return;
+    activeTab = id;
+    sfx.tap();
+    haptic.select();
+    render();
   };
 
   const bar = h(
@@ -232,13 +245,7 @@ export function openHub({ back = false, tab } = {}) {
         'button.tabbar__btn',
         {
           dataset: { tab: t.id },
-          onclick: () => {
-            if (activeTab === t.id) return;
-            activeTab = t.id;
-            sfx.tap();
-            haptic.select();
-            render();
-          },
+          onclick: () => go(t.id),
         },
         h('span.tabbar__icon', { html: t.icon }),
         h('span.tabbar__label', t.label),
