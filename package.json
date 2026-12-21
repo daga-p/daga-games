@@ -9,7 +9,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "sync": "vite build && cap sync ios",
-    "ios": "vite build && cap sync ios && cap open ios"
+    "ios": "vite build && cap sync ios && cap open ios",
+    "build-number": "node scripts/set-build.mjs"
   },
   "dependencies": {
     "@capacitor/app": "^8.1.2",

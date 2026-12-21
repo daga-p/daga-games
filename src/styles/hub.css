@@ -50,6 +50,7 @@
 }
 
 .hub__jar {
+  position: relative;
   height: 32px;
   padding: 0 12px;
   font-size: 15px;
@@ -57,6 +58,18 @@
   font-weight: 800;
   align-self: flex-start;
   margin-top: 4px;
+  transition: transform 0.12s ease;
+}
+
+/* The chip is small, so its tap area reaches past it to a full 44pt target. */
+.hub__jar::after {
+  content: '';
+  position: absolute;
+  inset: -8px -6px;
+}
+
+.hub__jar:active {
+  transform: scale(0.94);
 }
 
 .hub__h {

@@ -52,7 +52,7 @@ Open the address it prints. A phone-sized window shows it best.
 | `SUPPORT.md` | The support page. Its GitHub page is the Support URL in App Store Connect. |
 | `ios/App/App/PrivacyInfo.xcprivacy` | Apple's privacy manifest. It declares that the app saves progress on the device and collects nothing. |
 
-The version is 1.0, build 1. Raise the build number in Xcode each time a new build is uploaded.
+The version is 1.0. Apple wants a higher build number for every upload, so run `npm run build-number 2` (then 3, and so on) before archiving. The number is kept in your own copy of the Xcode project.
 
 ## How a game plugs in
 
